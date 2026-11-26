@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-/* Font families (previously injected by next/font) */
+/* Font families (loaded from Google Fonts in index.html) */
 :root {
   --font-texturina: "Texturina";
   --font-manufacturing-consent: "Manufacturing Consent";
@@ -9,24 +9,39 @@
 }
 
 @theme {
+  /* ---- Redesign palette (mirrors the Framer colour styles) ---- */
+  --color-ember: #BE5103;     /* Brand / Ember Orange */
+  --color-rust: #9B4000;      /* Brand / Rust */
+  --color-umber: #712F00;     /* Brand / Burnt Umber */
+  --color-parchment: #FFF5D6; /* Surface / Parchment */
+  --color-card: #FFFFFF;      /* Surface / Card */
+  --color-ink: #180F00;       /* Text / Ink */
+  --color-cream: #FFFAEB;     /* Text / Cream */
+  --color-muted: #6B7280;     /* Text / Muted */
+
+  --shadow-card: 0px 1px 2px 0px rgb(24 15 0 / 0.10), 0px 6px 18px 0px rgb(24 15 0 / 0.06);
+
+  /* Breakpoints match the Framer design: phone < 810, tablet 810–1199, desktop >= 1200 */
+  --breakpoint-md: 810px;
+  --breakpoint-xl: 1200px;
+
+  /* ---- Legacy tokens (used by screens not yet ported) ---- */
   --color-BGnav: #BE5103;
   --color-BGdivider: #9B4000;
   --color-BGbutton: #BE5103;
-    --color-BGbuttonSelected: #712F00;
+  --color-BGbuttonSelected: #712F00;
   --color-BGpage: #FFF5D6;
   --color-BGpageDark: #180f00;
   --color-HOVERlink: #712F00;
   --color-HOVERbutton: #9B4000;
-
   --color-TEXTmain: #FFFAEB;
   --color-TEXTform: #000000;
-
   --color-MOBILEnav: #BE5103;
 
   --font-manufacturingConsent: var(--font-manufacturing-consent), serif;
-    --font-pirataOne: var(--font-pirata-one), serif;
-    --font-datatype: "Datatype", serif;
-    --font-texturina: var(--font-texturina), serif;
+  --font-pirataOne: var(--font-pirata-one), serif;
+  --font-datatype: "Datatype", serif;
+  --font-texturina: var(--font-texturina), serif;
 
   --text-h1: 24px;
   --text-h2: 16px;
@@ -34,11 +49,136 @@
   --text-h4: 12px;
   --text-main: 12px;
   --text-note: 12px;
-    --text-h1Mob: 20px;
+  --text-h1Mob: 20px;
   --text-h2Mob: 14px;
   --text-h3Mob: 12px;
   --text-h4Mob: 10px;
 }
+
+/* ---- Text styles (mirror the Framer text styles; colour is set separately) ---- */
+@utility type-masthead {
+  font-family: var(--font-manufacturingConsent);
+  font-size: 72px;
+  line-height: 1;
+  @media (width >= 1200px) { font-size: 112px; }
+}
+@utility type-wordmark {
+  font-family: var(--font-manufacturingConsent);
+  font-size: 32px;
+  line-height: 1.1;
+}
+@utility type-display {
+  font-family: var(--font-manufacturingConsent);
+  font-size: 36px;
+  line-height: 1.1;
+  @media (width >= 1200px) { font-size: 44px; }
+}
+@utility type-article-title {
+  font-family: var(--font-manufacturingConsent);
+  font-size: 38px;
+  line-height: 1.05;
+  @media (width >= 810px) { font-size: 52px; }
+  @media (width >= 1200px) { font-size: 64px; }
+}
+@utility type-section {
+  font-family: var(--font-manufacturingConsent);
+  font-size: 36px;
+  line-height: 1.1;
+}
+@utility type-tagline {
+  font-family: var(--font-pirataOne);
+  font-size: 17px;
+  line-height: 1.45;
+}
+@utility type-quote {
+  font-family: var(--font-pirataOne);
+  font-size: 30px;
+  line-height: 1.3;
+}
+@utility type-post-title {
+  font-family: var(--font-texturina);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+}
+@utility type-nav {
+  font-family: var(--font-texturina);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+}
+@utility type-lead {
+  font-family: var(--font-texturina);
+  font-size: 18px;
+  line-height: 1.65;
+}
+@utility type-body {
+  font-family: var(--font-texturina);
+  font-size: 15px;
+  line-height: 1.6;
+}
+@utility type-article {
+  font-family: var(--font-texturina);
+  font-size: 18px;
+  line-height: 1.75;
+  @media (width >= 1200px) { font-size: 19px; }
+}
+@utility type-poem {
+  font-family: var(--font-texturina);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.75;
+}
+@utility type-poem-body {
+  font-family: var(--font-texturina);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.85;
+  @media (width >= 810px) { font-size: 20px; }
+  @media (width >= 1200px) { font-size: 22px; }
+}
+@utility type-meta {
+  font-family: var(--font-texturina);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@utility type-chip {
+  font-family: var(--font-texturina);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+/* Any browser-driven scroll (anchor links, scrollTo without a behavior) glides instead of jumping */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Long-form post bodies rendered from rich text (Tiptap HTML) */
+.article-body p { margin: 0 0 1.25em; }
+.article-body p:last-child { margin-bottom: 0; }
+.article-body a { color: var(--color-ember); text-decoration: underline; text-underline-offset: 4px; }
+.article-body a:hover { color: var(--color-umber); }
+.article-body strong { font-weight: 700; }
+.article-body em { font-style: italic; }
+.article-body u { text-decoration: underline; }
+.article-body ul { list-style: disc; padding-left: 1.5em; margin: 0 0 1.25em; }
+.article-body ol { list-style: decimal; padding-left: 1.5em; margin: 0 0 1.25em; }
+.article-body blockquote {
+  margin: 0.5em 0 1.25em;
+  padding: 4px 0 4px 28px;
+  border-left: 4px solid var(--color-ember);
+  font-family: var(--font-pirataOne);
+  font-size: 30px;
+  line-height: 1.3;
+  color: var(--color-rust);
+}
+.poem-body p { margin: 0 0 1.5em; }
+.poem-body p:last-child { margin-bottom: 0; }
 
 @layer base {
 

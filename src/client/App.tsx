@@ -1,15 +1,14 @@
 import { Outlet, RouterProvider, createBrowserRouter, useNavigate } from 'react-router'
 import { ClerkProvider } from '@clerk/clerk-react'
 import { env } from '@/client/env'
-import { FilterProvider } from '@/client/context/FilterContext'
-import Navbar from '@/client/components/Navbar/Navbar'
-import MainScrollShell from '@/client/components/MainScrollShell'
+import { SiteLayout } from '@/client/components/site/layout'
 import ErrorPage from '@/client/pages/ErrorPage'
 import NotFound from '@/client/pages/NotFound'
 import Dashboard from '@/client/pages/Dashboard'
+import HomePage from '@/client/pages/HomePage'
+import PostPage from '@/client/pages/PostPage'
 import { SignInPage, SignUpPage } from '@/client/pages/auth'
 import {
-  HomePage,
   ArchivePage,
   BittersweetPage,
   BrutalTendernessPage,
@@ -33,11 +32,7 @@ function RootLayout() {
       signUpUrl="/signup"
       afterSignOutUrl="/"
     >
-      <FilterProvider>
-        <MainScrollShell nav={<Navbar />}>
-          <Outlet />
-        </MainScrollShell>
-      </FilterProvider>
+      <Outlet />
     </ClerkProvider>
   )
 }
@@ -47,14 +42,17 @@ const router = createBrowserRouter([
     element: <RootLayout />,
     children: [
       {
+        element: <SiteLayout />,
         errorElement: <ErrorPage />,
         children: [
           { index: true, element: <HomePage /> },
+          { path: 'post/:id', element: <PostPage /> },
           { path: 'archive', element: <ArchivePage /> },
           { path: 'bittersweet', element: <BittersweetPage /> },
           { path: 'brutal-tenderness', element: <BrutalTendernessPage /> },
           { path: 'cinematic-feels', element: <CinematicFeelsPage /> },
           { path: 'sweet-disposition', element: <SweetDispositionPage /> },
+          // Restyled in the next porting phase (they get their own layouts)
           { path: 'dashboard', element: <Dashboard /> },
           { path: 'signin', element: <SignInPage /> },
           { path: 'signup/*', element: <SignUpPage /> },

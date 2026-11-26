@@ -52,8 +52,64 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Manufacturing+Consent&family=Pirata+One&family=Texturina:ital,opsz,wght@0,12..72,100..900;1,12..72,100..900&display=swap"
     />
+
+    <!-- Loading screen: inline so it paints before the app bundle loads. Removed by splash.ts -->
+    <style>
+      html { background: #FFF5D6; }
+      #splash {
+        position: fixed; inset: 0; z-index: 100;
+        display: flex; align-items: center; justify-content: center;
+        background: #BE5103; color: #FFFAEB;
+        transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+        will-change: transform;
+      }
+      #splash.is-leaving { transform: translateY(-100%); }
+      #splash .splash-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 0 24px; text-align: center; }
+      #splash .splash-mark {
+        margin: 0; font-family: "Manufacturing Consent", serif; font-size: clamp(56px, 12vw, 112px); line-height: 1;
+        opacity: 0; transform: translateY(14px);
+      }
+      #splash .splash-tag {
+        margin: 0; font-family: "Pirata One", serif; font-size: 18px; letter-spacing: 0.01em;
+        opacity: 0;
+      }
+      #splash .splash-bar { position: relative; width: 160px; height: 2px; margin-top: 10px; overflow: hidden; border-radius: 2px; background: rgba(255, 250, 235, 0.25); opacity: 0; }
+      #splash .splash-bar span { position: absolute; inset: 0; width: 40%; border-radius: 2px; background: #FFFAEB; animation: splash-bar 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+      .splash-fonts #splash .splash-mark { animation: splash-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      .splash-fonts #splash .splash-tag { animation: splash-fade 0.8s 0.25s ease forwards; }
+      .splash-fonts #splash .splash-bar { animation: splash-fade 0.6s 0.45s ease forwards; }
+      @keyframes splash-in { to { opacity: 1; transform: none; } }
+      @keyframes splash-fade { to { opacity: 1; } }
+      @keyframes splash-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) {
+        #splash { transition: opacity 0.4s ease; }
+        #splash.is-leaving { transform: none; opacity: 0; }
+        #splash .splash-mark, #splash .splash-tag, #splash .splash-bar { animation: none !important; opacity: 1; transform: none; }
+        #splash .splash-bar span { animation: none; width: 100%; }
+      }
+    </style>
   </head>
   <body class="font-texturina">
+    <div id="splash" aria-hidden="true">
+      <div class="splash-inner">
+        <p class="splash-mark">Amor Fati</p>
+        <p class="splash-tag">For the bitter and the sweet.</p>
+        <div class="splash-bar"><span></span></div>
+      </div>
+    </div>
+    <script>
+      // Reveal the splash wordmark once its font is ready (or after 1.2s), so it never flashes in a fallback font
+      ;(function () {
+        var done = function () { document.documentElement.classList.add('splash-fonts') }
+        var timer = setTimeout(done, 1200)
+        if (document.fonts && document.fonts.load) {
+          Promise.all([document.fonts.load('72px "Manufacturing Consent"'), document.fonts.load('18px "Pirata One"')]).then(
+            function () { clearTimeout(timer); done() },
+            done
+          )
+        }
+      })()
+    </script>
     <div id="root"></div>
     <script type="module" src="./main.tsx"></script>
   </body>

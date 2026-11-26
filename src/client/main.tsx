@@ -1,7 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import { hideSplashWhenReady } from './splash'
+import { PostsApi } from './lib/posts'
 import './globals.css'
+
+// Keep the loading screen up until the first posts are in (pages read this same cached request)
+hideSplashWhenReady(PostsApi.getAllCached())
 
 const elem = document.getElementById('root')!
 const app = (
