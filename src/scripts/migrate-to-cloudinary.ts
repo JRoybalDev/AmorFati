@@ -1,10 +1,10 @@
-import { prisma } from '../lib/prisma';
-import cloudinary from '../lib/cloudinary';
+import { prisma } from '../server/lib/prisma';
+import cloudinary from '../server/lib/cloudinary';
 
 /**
  * Fix script: re-migrates images that were incorrectly uploaded as file.jpg
  * due to missing public_id. Uses original arcon URLs recovered from migration logs.
- * Run via: npx dotenv -e .env -- tsx src/scripts/migrate-to-cloudinary.ts
+ * Run via: bun src/scripts/migrate-to-cloudinary.ts
  */
 
 const ARCON_BASE = 'https://arcon-api.duckdns.org:7777/content/AmorFati/Posts/Images';

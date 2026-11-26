@@ -1,5 +1,4 @@
-import 'dotenv/config';
-import { prisma } from '../src/lib/prisma';
+import { prisma } from '../src/server/lib/prisma';
 
 async function main() {
   console.log('Starting unseeding (cleaning database)...');

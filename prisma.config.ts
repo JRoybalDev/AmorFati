@@ -1,5 +1,5 @@
 import { defineConfig } from '@prisma/config'
-import 'dotenv/config'
+import 'dotenv/config' // Prisma's CLI runs on Node, which doesn't load .env by itself
 
 const accelerateUrl = process.env.DATABASE_URL;
 
@@ -17,6 +17,6 @@ export default defineConfig({
     url: accelerateUrl,
   },
   migrations: {
-    seed: 'tsx prisma/seed.ts',
+    seed: 'bun prisma/seed.ts',
   },
 })

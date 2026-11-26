@@ -1,0 +1,5 @@
+[serve.static]
+# Tailwind v4 for CSS imported by the HTML/React frontend
+plugins = ["bun-plugin-tailwind"]
+# Only env vars with this prefix are inlined into the browser bundle
+env = "BUN_PUBLIC_*"

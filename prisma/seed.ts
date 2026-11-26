@@ -1,6 +1,5 @@
-import 'dotenv/config';
-import { PrismaClient, PostType } from '../src/generated/prisma';
-import { prisma } from '../src/lib/prisma'
+import { PostType } from '../src/generated/prisma';
+import { prisma } from '../src/server/lib/prisma'
 
 async function main() {
   console.log('Starting seeding...');

@@ -1,6 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import * as dotenv from 'dotenv'
-dotenv.config()
 
 import { PrismaClient } from '../generated/prisma'
 const prisma = new PrismaClient({
@@ -8,10 +6,10 @@ const prisma = new PrismaClient({
 })
 
 async function main() {
-  const apiKey = process.env.NEXT_PUBLIC_TMDB_API_KEY
+  const apiKey = process.env.TMDB_API_KEY
 
   if (!apiKey) {
-    console.error('Error: NEXT_PUBLIC_TMDB_API_KEY is not set in environment variables.')
+    console.error('Error: TMDB_API_KEY is not set in environment variables.')
     process.exit(1)
   }
 
