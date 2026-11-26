@@ -52,11 +52,16 @@ const router = createBrowserRouter([
           { path: 'brutal-tenderness', element: <BrutalTendernessPage /> },
           { path: 'cinematic-feels', element: <CinematicFeelsPage /> },
           { path: 'sweet-disposition', element: <SweetDispositionPage /> },
-          // Restyled in the next porting phase (they get their own layouts)
+          { path: '*', element: <NotFound /> },
+        ],
+      },
+      // Admin and auth pages have their own layouts (no masthead/footer)
+      {
+        errorElement: <ErrorPage />,
+        children: [
           { path: 'dashboard', element: <Dashboard /> },
           { path: 'signin', element: <SignInPage /> },
           { path: 'signup/*', element: <SignUpPage /> },
-          { path: '*', element: <NotFound /> },
         ],
       },
     ],

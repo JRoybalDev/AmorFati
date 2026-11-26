@@ -1,6 +1,46 @@
-
 import { SignUp } from '@clerk/clerk-react'
 import React, { useState } from 'react'
+import { AuthButton, AuthError, AuthField, AuthHeader, AuthSwitch } from './fields'
+
+// Clerk's sign-up form, restyled to match the site (Parchment surface, white inputs, Ink pill button)
+const clerkAppearance = {
+  variables: {
+    colorPrimary: '#180F00',
+    colorText: '#180F00',
+    colorTextSecondary: '#6B7280',
+    colorBackground: '#FFF5D6',
+    colorInputBackground: '#FFFFFF',
+    colorInputText: '#180F00',
+    colorDanger: '#B91C1C',
+    fontFamily: 'Texturina, serif',
+    fontSize: '15px',
+    borderRadius: '12px',
+  },
+  elements: {
+    rootBox: 'w-full',
+    cardBox: 'w-full shadow-none border-0',
+    card: 'w-full bg-transparent shadow-none border-0 p-0 gap-5',
+    header: 'hidden',
+    formFieldLabel: 'type-meta text-muted',
+    formFieldInput: 'type-body rounded-xl border-ink/14 bg-card px-4 py-3 text-ink focus:border-ember/60',
+    formButtonPrimary: 'type-nav normal-case rounded-full bg-ink py-3.5 text-cream shadow-none hover:bg-umber',
+    socialButtonsBlockButton: 'rounded-xl border-ink/14 bg-card',
+    dividerLine: 'bg-ink/10',
+    dividerText: 'type-meta text-muted',
+    footer: 'hidden',
+    formFieldErrorText: 'type-body text-red-800',
+    otpCodeFieldInput: 'rounded-xl border-ink/14 bg-card',
+  },
+}
+
+function Steps({ step }: { step: 1 | 2 }) {
+  return (
+    <div aria-hidden className="flex gap-2.5 pb-1.5">
+      <span className="h-1 flex-1 rounded-full bg-ember" />
+      <span className={`h-1 flex-1 rounded-full ${step === 2 ? 'bg-ember' : 'bg-ink/12'}`} />
+    </div>
+  )
+}
 
 export default function SignUpForm() {
   const [code, setCode] = useState('')
@@ -33,51 +73,41 @@ export default function SignUpForm() {
 
   if (!isAllowed) {
     return (
-      <form onSubmit={handleCodeSubmit} className="space-y-6 w-full max-w-sm mx-auto">
-        {error && <p className="text-sm text-red-500">{error}</p>}
+      <form onSubmit={handleCodeSubmit} className="flex flex-col gap-5">
         <div>
-          <label htmlFor="code" className="block text-sm font-medium text-gray-700">
-            Access Code
-          </label>
-          <input
-            type="text"
-            id="code"
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            className="mt-1 py-2 px-4 block w-full rounded-md border border-gray-300 shadow-sm focus:border-black focus:ring-black sm:text-sm text-gray-700"
-            placeholder="Enter access code to sign up"
+          <Steps step={1} />
+          <AuthHeader
+            eyebrow="Step 1 of 2 · Invitation only"
+            title="Sign up"
+            subtitle="Amor Fati is a private journal. Enter your access code to create an account."
           />
         </div>
-        <button
-          type="submit"
-          disabled={isChecking || !code}
-          className="flex w-full justify-center rounded-md border border-transparent bg-black px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 disabled:opacity-50"
-        >
-          {isChecking ? 'Checking...' : 'Continue'}
-        </button>
+        {error && <AuthError>{error}</AuthError>}
+        <AuthField
+          label="Access code"
+          name="code"
+          type="text"
+          autoComplete="off"
+          value={code}
+          invalid={!!error}
+          onChange={(e) => setCode(e.target.value)}
+          placeholder="Enter your access code"
+        />
+        <AuthButton disabled={isChecking || !code}>{isChecking ? 'Checking…' : 'Continue'}</AuthButton>
+        <AuthSwitch prompt="Already have an account?" linkText="Sign in" to="/signin" />
       </form>
     )
   }
 
   return (
-    <div className="flex justify-center">
-      <SignUp
-        path="/signup"
-        routing="path"
-        signInUrl="/signin"
-        forceRedirectUrl="/dashboard"
-        appearance={{
-          elements: {
-            formButtonPrimary: 'bg-black hover:bg-gray-800 text-white text-sm normal-case',
-            card: 'shadow-none border border-gray-200 rounded-xl',
-            headerTitle: 'text-gray-900',
-            headerSubtitle: 'text-gray-500',
-            socialButtonsBlockButton: 'text-gray-600 border-gray-200 hover:bg-gray-50',
-            formFieldInput: 'border-gray-300 focus:ring-black focus:border-black',
-            footerActionLink: 'text-black hover:text-gray-800'
-          }
-        }}
-      />
+    <div className="flex flex-col gap-5">
+      <div>
+        <Steps step={2} />
+        <AuthHeader eyebrow="Step 2 of 2 · Create your account" title="Almost there" subtitle="Code accepted. Choose a username and password to finish." />
+      </div>
+      <SignUp path="/signup" routing="path" signInUrl="/signin" forceRedirectUrl="/dashboard" appearance={clerkAppearance} />
+      <p className="type-meta text-center text-muted">Secured by Clerk</p>
+      <AuthSwitch prompt="Already have an account?" linkText="Sign in" to="/signin" />
     </div>
   )
 }

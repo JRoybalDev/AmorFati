@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import GlobalLoader from '@/client/components/GlobalLoader'
-import Archive, { type Post as ArchivePost } from '@/client/components/Archive'
+import ArchiveView from '@/client/components/archive/ArchiveView'
 import { CloudImage } from '@/client/components/CloudImage'
 import { Section, SectionHeader, NothingHere } from '@/client/components/site/layout'
 import { Cover, MasonryGrid, PoemLines } from '@/client/components/feed/cards'
@@ -175,13 +175,13 @@ export function BittersweetPage() {
   )
 }
 
-// ---------- Archive (list restyle comes in the next porting phase) ----------
+// ---------- Archive ----------
 
 export function ArchivePage() {
   const { posts } = usePosts()
   return (
     <SectionPage section="archive" posts={posts}>
-      {(posts) => <Archive posts={posts as unknown as ArchivePost[]} />}
+      {(posts) => <ArchiveView posts={posts} />}
     </SectionPage>
   )
 }

@@ -1,7 +1,8 @@
 
 import { useSignIn } from '@clerk/clerk-react'
 import React, { useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
+import { AuthButton, AuthError, AuthField, AuthHeader, AuthSwitch } from './fields'
 
 // Only allow same-site relative redirects (e.g. /dashboard), never absolute URLs
 function safeRedirect(target: string | null) {
@@ -58,59 +59,30 @@ export default function SignInForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      {error && <p className="text-sm text-red-500">{error}</p>}
-      <div>
-        <label
-          htmlFor="identifier"
-          className="block text-sm font-medium text-gray-700"
-        >
-          Email or Username
-        </label>
-        <input
-          id="identifier"
-          name="identifier"
-          type="text"
-          autoComplete="username"
-          required
-          value={identifier}
-          onChange={(e) => setIdentifier(e.target.value)}
-          className="mt-1 py-2 px-4 block w-full rounded-md border border-BGbutton shadow-sm focus:border-BGbutton focus:ring-BGbutton sm:text-sm text-gray-700"
-        />
-      </div>
-      <div>
-        <label
-          htmlFor="password"
-          className="block text-sm font-medium text-gray-700"
-        >
-          Password
-        </label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="mt-1 py-2 px-4 block w-full rounded-md border border-BGbutton shadow-sm focus:border-BGbutton focus:ring-BGbutton sm:text-sm text-gray-700"
-        />
-      </div>
-      <div>
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="flex w-full justify-center rounded-md border border-transparent bg-black px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 disabled:opacity-50 hover:cursor-pointer"
-        >
-          {isLoading ? 'Signing in...' : 'Sign in'}
-        </button>
-      </div>
-      <div className="text-center text-sm">
-        <span className="text-gray-600">Don&apos;t have an account? </span>
-        <Link to="/signup" className="font-medium text-black hover:text-gray-800 underline underline-offset-4">
-          Sign up
-        </Link>
-      </div>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <AuthHeader eyebrow="Members only" title="Sign in" subtitle="Pick up where you left off." />
+      {error && <AuthError>{error}</AuthError>}
+      <AuthField
+        label="Email or username"
+        name="identifier"
+        type="text"
+        autoComplete="username"
+        required
+        value={identifier}
+        onChange={(e) => setIdentifier(e.target.value)}
+      />
+      <AuthField
+        label="Password"
+        name="password"
+        type="password"
+        autoComplete="current-password"
+        required
+        invalid={!!error}
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
+      <AuthButton disabled={isLoading}>{isLoading ? 'Signing in…' : 'Sign in'}</AuthButton>
+      <AuthSwitch prompt="Don’t have an account?" linkText="Sign up" to="/signup" />
     </form>
   )
 }

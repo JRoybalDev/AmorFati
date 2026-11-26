@@ -203,10 +203,7 @@ export function usePostsManager(authorId: string) {
     setMovieTitle('')
     setTmdbQuery('')
     setTmdbResults([])
-    // Small delay ensures the form is mounted and height is calculated before scrolling
-    setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }, 100)
+    // PostsProvider scrolls the compose panel into view
   }
 
   const cancelEdit = () => {

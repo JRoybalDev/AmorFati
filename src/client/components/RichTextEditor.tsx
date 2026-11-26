@@ -335,14 +335,14 @@ function RichTextEditor({ value, onChange }: { value: string | undefined; onChan
 
   const btnClass = (active: boolean) =>
     `p-1.5 rounded-lg transition-colors ${active
-      ? 'bg-gray-900 text-white'
-      : 'text-gray-400 hover:text-gray-700 hover:bg-gray-100'
+      ? 'bg-ember/12 text-rust'
+      : 'text-ink/60 hover:text-ink hover:bg-ink/5'
     }`
 
   return (
-    <div className="rounded-xl overflow-visible border border-gray-200 bg-gray-50 focus-within:ring-2 focus-within:ring-black/5 focus-within:border-gray-300 transition-all">
+    <div className="rounded-xl overflow-visible border border-ink/12 bg-parchment transition-colors focus-within:border-ember/60">
       {/* Toolbar */}
-      <div className="flex items-center gap-0.5 px-2 py-1.5 border-b border-gray-100 bg-white rounded-t-xl">
+      <div className="flex items-center gap-0.5 px-2.5 py-2 border-b border-ink/10 bg-white/60 rounded-t-xl">
         <button type="button" onClick={() => editor.chain().focus().toggleBold().run()} className={btnClass(editor.isActive('bold'))} title="Bold">
           <Bold size={15} />
         </button>
@@ -353,7 +353,7 @@ function RichTextEditor({ value, onChange }: { value: string | undefined; onChan
           <UnderlineIcon size={15} />
         </button>
 
-        <div className="w-px h-4 bg-gray-200 mx-1" />
+        <div className="w-px h-4 bg-ink/10 mx-1" />
 
         <button type="button" onClick={() => editor.chain().focus().toggleBulletList().run()} className={btnClass(editor.isActive('bulletList'))} title="Bullet list">
           <List size={15} />
@@ -362,7 +362,7 @@ function RichTextEditor({ value, onChange }: { value: string | undefined; onChan
           <ListOrdered size={15} />
         </button>
 
-        <div className="w-px h-4 bg-gray-200 mx-1" />
+        <div className="w-px h-4 bg-ink/10 mx-1" />
 
         <button
           ref={linkBtnRef}
@@ -378,7 +378,7 @@ function RichTextEditor({ value, onChange }: { value: string | undefined; onChan
       {/* Editor area */}
       <EditorContent
         editor={editor}
-        className="px-4 py-3 min-h-40 text-gray-900 text-sm [&_.ProseMirror]:outline-none [&_.ProseMirror]:min-h-40 [&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ul]:pl-5 [&_.ProseMirror_ol]:list-decimal [&_.ProseMirror_ol]:pl-5 [&_.ProseMirror_a]:text-blue-600 [&_.ProseMirror_a]:underline [&_.ProseMirror_a]:cursor-pointer [&_.ProseMirror_p]:mb-1 [&_.ProseMirror_p:last-child]:mb-0"
+        className="type-body px-4 py-4 min-h-55 text-ink [&_.ProseMirror]:outline-none [&_.ProseMirror]:min-h-50 [&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ul]:pl-5 [&_.ProseMirror_ol]:list-decimal [&_.ProseMirror_ol]:pl-5 [&_.ProseMirror_a]:text-ember [&_.ProseMirror_a]:underline [&_.ProseMirror_a]:cursor-pointer [&_.ProseMirror_p]:mb-1 [&_.ProseMirror_p:last-child]:mb-0"
       />
 
       {/* Inline tooltip on existing links */}
