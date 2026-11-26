@@ -1,5 +1,6 @@
 import { Outlet, RouterProvider, createBrowserRouter, useNavigate } from 'react-router'
 import { ClerkProvider } from '@clerk/clerk-react'
+import { env } from '@/client/env'
 import { FilterProvider } from '@/client/context/FilterContext'
 import Navbar from '@/client/components/Navbar/Navbar'
 import MainScrollShell from '@/client/components/MainScrollShell'
@@ -16,7 +17,7 @@ import {
   SweetDispositionPage,
 } from '@/client/pages/sections'
 
-const PUBLISHABLE_KEY = process.env.BUN_PUBLIC_CLERK_PUBLISHABLE_KEY
+const PUBLISHABLE_KEY = env.CLERK_PUBLISHABLE_KEY
 if (!PUBLISHABLE_KEY) {
   throw new Error('BUN_PUBLIC_CLERK_PUBLISHABLE_KEY is not set')
 }

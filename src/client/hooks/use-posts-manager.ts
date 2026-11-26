@@ -1,3 +1,4 @@
+import { env } from '@/client/env'
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { PostsApi, PostType, CreatePostRequest, UpdatePostRequest, Post } from '@/client/lib/posts'
 
@@ -235,7 +236,7 @@ export function usePostsManager(authorId: string) {
 
       setIsSearching(true)
       try {
-        const apiKey = process.env.BUN_PUBLIC_TMDB_API_KEY
+        const apiKey = env.TMDB_API_KEY
         if (!apiKey) {
           console.error('Please set BUN_PUBLIC_TMDB_API_KEY in your .env file')
           return
@@ -279,7 +280,7 @@ export function usePostsManager(authorId: string) {
     let tagsList = [movie.title || movie.name, year].filter(Boolean) as string[]
 
     try {
-      const apiKey = process.env.BUN_PUBLIC_TMDB_API_KEY
+      const apiKey = env.TMDB_API_KEY
       if (apiKey) {
         const response = await fetch(
           `https://api.themoviedb.org/3/${movie.media_type === 'tv' ? 'tv' : 'movie'}/${movie.id}/credits?api_key=${apiKey}`

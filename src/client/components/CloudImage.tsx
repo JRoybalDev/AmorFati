@@ -1,9 +1,10 @@
+import { env } from '@/client/env'
 import type { ImgHTMLAttributes } from 'react'
 
 // Drop-in replacement for next-cloudinary's <CldImage>: builds Cloudinary delivery
 // URLs (with a responsive srcset) for either uploaded assets or remote "fetch" URLs.
 
-const CLOUD_NAME = process.env.BUN_PUBLIC_CLOUDINARY_CLOUD_NAME
+const CLOUD_NAME = env.CLOUDINARY_CLOUD_NAME
 const BREAKPOINTS = [256, 384, 640, 750, 828, 1080, 1200, 1920, 2560]
 const SIZED_CROPS = new Set(['fill', 'thumb', 'crop', 'fill_pad', 'pad', 'lfill'])
 

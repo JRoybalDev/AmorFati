@@ -27,3 +27,14 @@ const server = Bun.serve({
 })
 
 console.log(`🌱 Amor Fati running at ${server.url}`)
+
+// Bun inlines BUN_PUBLIC_* into the browser bundle only if they're set when this process
+// starts. `bun --hot` does not re-read .env, so restart after changing it.
+const missingPublicEnv = [
+  'BUN_PUBLIC_CLERK_PUBLISHABLE_KEY',
+  'BUN_PUBLIC_CLOUDINARY_CLOUD_NAME',
+  'BUN_PUBLIC_TMDB_API_KEY',
+].filter((name) => !process.env[name])
+if (missingPublicEnv.length > 0) {
+  console.warn(`⚠️  Missing browser env vars (restart after setting them): ${missingPublicEnv.join(', ')}`)
+}

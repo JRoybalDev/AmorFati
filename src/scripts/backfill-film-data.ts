@@ -6,7 +6,7 @@ const prisma = new PrismaClient({
 })
 
 async function main() {
-  const apiKey = process.env.TMDB_API_KEY
+  const apiKey = (process.env.TMDB_API_KEY ?? process.env.BUN_PUBLIC_TMDB_API_KEY)
 
   if (!apiKey) {
     console.error('Error: TMDB_API_KEY is not set in environment variables.')
