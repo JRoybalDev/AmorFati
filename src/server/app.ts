@@ -1,11 +1,11 @@
 import { Hono } from 'hono'
 import { logger } from 'hono/logger'
 import { clerkMiddleware } from '@clerk/hono'
-import posts from '@/server/routes/posts'
-import upload from '@/server/routes/upload'
-import proxy from '@/server/routes/proxy'
-import signup from '@/server/routes/signup'
-import { requireAuth, resolveDbUser, type AuthEnv } from '@/server/middleware/auth'
+import posts from './routes/posts'
+import upload from './routes/upload'
+import proxy from './routes/proxy'
+import signup from './routes/signup'
+import { requireAuth, resolveDbUser, type AuthEnv } from './middleware/auth'
 
 const app = new Hono<AuthEnv>().basePath('/api')
 
@@ -14,7 +14,10 @@ app.use(
   '*',
   clerkMiddleware({
     secretKey: process.env.CLERK_SECRET_KEY,
-    publishableKey: process.env.CLERK_PUBLISHABLE_KEY ?? process.env.BUN_PUBLIC_CLERK_PUBLISHABLE_KEY,
+    publishableKey:
+      process.env.CLERK_PUBLISHABLE_KEY ??
+      process.env.BUN_PUBLIC_CLERK_PUBLISHABLE_KEY ??
+      process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, // legacy name from the Next.js deployment
   })
 )
 

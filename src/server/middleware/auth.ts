@@ -1,9 +1,9 @@
 import { createMiddleware } from 'hono/factory'
 import { getAuth } from '@clerk/hono'
 import type { Context } from 'hono'
-import type { User } from '@/generated/prisma'
-import { prisma } from '@/server/lib/prisma'
-import { getOrCreateUser } from '@/server/lib/data'
+import type { User } from '../../generated/prisma'
+import { prisma } from '../lib/prisma'
+import { getOrCreateUser } from '../lib/data'
 
 export type AuthEnv = {
   Variables: {

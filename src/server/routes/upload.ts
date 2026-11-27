@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import type { UploadApiResponse, UploadApiErrorResponse } from 'cloudinary'
-import cloudinary from '@/server/lib/cloudinary'
-import { requireAuth, requireAdmin, type AuthEnv } from '@/server/middleware/auth'
+import cloudinary from '../lib/cloudinary'
+import { requireAuth, requireAdmin, type AuthEnv } from '../middleware/auth'
 
 const upload = new Hono<AuthEnv>()
 

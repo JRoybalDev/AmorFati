@@ -1,4 +1,4 @@
-import { PrismaClient } from '@/generated/prisma'
+import { PrismaClient } from '../../generated/prisma'
 
 const prismaClientSingleton = () => {
   const accelerateUrl = process.env.DATABASE_URL

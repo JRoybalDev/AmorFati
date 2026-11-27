@@ -1,5 +1,5 @@
-import { prisma } from '@/server/lib/prisma'
-import { PostType } from '@/generated/prisma'
+import { prisma } from './prisma'
+import { PostType } from '../../generated/prisma'
 
 export async function getOrCreateUser(
   email: string,

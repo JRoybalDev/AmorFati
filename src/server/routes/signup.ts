@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+import { Hono, type Context } from 'hono'
 import { getConnInfo } from 'hono/bun'
 import { timingSafeEqual } from 'node:crypto'
 
@@ -25,19 +25,31 @@ function codesMatch(given: string, expected: string) {
   return a.length === b.length && timingSafeEqual(a, b)
 }
 
+function clientIp(c: Context) {
+  const forwarded = c.req.header('x-forwarded-for')?.split(',')[0].trim()
+  // On Vercel the platform sets these headers and overwrites client-supplied values
+  if (process.env.VERCEL) return c.req.header('x-real-ip') || forwarded || 'unknown'
+  // Elsewhere X-Forwarded-For is only trustworthy behind a reverse proxy that sets it
+  if (process.env.TRUST_PROXY === 'true' && forwarded) return forwarded
+  try {
+    // Requires running under Bun.serve (the app is passed the server as its env)
+    return getConnInfo(c).remote.address || 'unknown'
+  } catch {
+    return 'unknown'
+  }
+}
+
 const signup = new Hono()
 
 signup.post('/verify', async (c) => {
-  const expected = process.env.SIGNUP_CODE
+  // NEXT_PUBLIC_SIGNUP_CODE is the legacy name from the Next.js deployment; it's only read on the server now
+  const expected = process.env.SIGNUP_CODE ?? process.env.NEXT_PUBLIC_SIGNUP_CODE
   if (!expected) {
     console.error('SIGNUP_CODE is not set; sign-up is disabled')
     return c.json({ valid: false, error: 'Sign-up is currently disabled' }, 503)
   }
 
-  // Only trust X-Forwarded-For behind a reverse proxy that sets it; otherwise it's spoofable
-  const forwarded = process.env.TRUST_PROXY === 'true' ? c.req.header('x-forwarded-for')?.split(',')[0].trim() : undefined
-  const ip = forwarded || getConnInfo(c).remote.address || 'unknown'
-  if (rateLimited(ip)) {
+  if (rateLimited(clientIp(c))) {
     return c.json({ valid: false, error: 'Too many attempts. Try again later.' }, 429)
   }
 

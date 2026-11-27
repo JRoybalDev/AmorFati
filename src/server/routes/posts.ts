@@ -1,8 +1,8 @@
 import { Hono } from 'hono'
-import { prisma } from '@/server/lib/prisma'
-import cloudinary from '@/server/lib/cloudinary'
-import { getPosts, invalidatePosts, isPostType } from '@/server/lib/data'
-import { requireAuth, requireAdmin, type AuthEnv } from '@/server/middleware/auth'
+import { prisma } from '../lib/prisma'
+import cloudinary from '../lib/cloudinary'
+import { getPosts, invalidatePosts, isPostType } from '../lib/data'
+import { requireAuth, requireAdmin, type AuthEnv } from '../middleware/auth'
 
 // e.g. https://res.cloudinary.com/demo/image/upload/v1234/folder/image.jpg -> folder/image
 function cloudinaryPublicId(url: string) {

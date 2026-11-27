@@ -18,7 +18,16 @@ bun run build   # prisma generate
 bun dev         # http://localhost:3000 with HMR
 ```
 
-Production: `bun start` (sets `NODE_ENV=production`; Bun bundles and minifies the frontend on startup).
+Production (self-hosted): `bun start` (sets `NODE_ENV=production`; Bun bundles and minifies the frontend on startup).
+
+## Deploying to Vercel
+
+Configured in [`vercel.json`](vercel.json):
+
+- `bun run build` runs `prisma generate`, then [`scripts/build-client.ts`](scripts/build-client.ts) bundles the SPA (with Tailwind) into static files in `dist/`, served from Vercel's CDN. Unknown paths fall back to `index.html` for client-side routing.
+- [`api/index.ts`](api/index.ts) exports the Hono app as a single Vercel Function running on Bun (`bunVersion: "1.x"`); every `/api/*` request is rewritten to it.
+- Browser variables are inlined at build time. The build reads `BUN_PUBLIC_*`, falling back to the legacy `NEXT_PUBLIC_*` names; the server reads `SIGNUP_CODE`, falling back to `NEXT_PUBLIC_SIGNUP_CODE`.
+- The sign-up rate limit is kept in memory, so on Vercel it's per function instance (best effort).
 
 ## Environment variables
 
