@@ -39,3 +39,6 @@ yarn-error.log*
 *.tsbuildinfo
 
 /src/generated/prisma
+
+# Build-generated API bundle (scripts/build-server.ts)
+/api/_server.js

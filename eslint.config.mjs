@@ -4,7 +4,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 
 export default tseslint.config(
   {
-    ignores: ["node_modules/**", "dist/**", "src/generated/**"],
+    ignores: ["node_modules/**", "dist/**", ".vercel/**", "api/_server.js", "src/generated/**"],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
