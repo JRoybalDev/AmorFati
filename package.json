@@ -3,9 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
   "scripts": {
     "dev": "bun --hot src/server/index.ts",
     "build": "prisma generate && bun scripts/build-client.ts",
